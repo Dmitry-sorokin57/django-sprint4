@@ -13,7 +13,7 @@ class Category(PublishedAndCreatedAt):
     slug = models.SlugField(
         'Идентификатор',
         help_text='Идентификатор страницы для URL; разрешены символы '
-                  'латиницы, цифры, дефис и подчёркивание.',
+        'латиницы, цифры, дефис и подчёркивание.',
         unique=True
     )
 
@@ -43,7 +43,7 @@ class Post(PublishedAndCreatedAt):
     pub_date = models.DateTimeField(
         'Дата и время публикации',
         help_text='Если установить дату и время в будущем — '
-                  'можно делать отложенные публикации.'
+        'можно делать отложенные публикации.'
     )
     author = models.ForeignKey(
         User,
@@ -52,12 +52,14 @@ class Post(PublishedAndCreatedAt):
     )
     location = models.ForeignKey(
         Location,
-        blank=True, null=True,
+        blank=True,
+        null=True,
         on_delete=models.SET_NULL,
         verbose_name='Местоположение'
     )
     category = models.ForeignKey(
-        Category, null=True,
+        Category,
+        null=True,
         on_delete=models.SET_NULL,
         verbose_name='Категория'
     )
@@ -71,9 +73,14 @@ class Post(PublishedAndCreatedAt):
     def __str__(self) -> str:
         return self.title[:STR_LENGTH]
 
+
 class Comment(models.Model):
-    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
-    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='comments')
+    post = models.ForeignKey(
+        Post, on_delete=models.CASCADE, related_name='comments'
+    )
+    author = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name='comments'
+    )
     text = models.TextField('Текст комментария')
     created_at = models.DateTimeField('Добавлено', auto_now_add=True)
 
